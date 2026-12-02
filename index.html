@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maakhanchor | By S.N. Balaji Bhoj</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #6e1414;
+      --dark-maroon: #4a0b0b;
+      --gold: #f5b942;
+      --bright-gold: #ffd97d;
+      --cream: #fff9ed;
+      --card-bg: #ffffff;
+      --peacock-teal: #0b6e6e;
+      --veg-green: #138808;
+      --text-dark: #2c1608;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.5;
+      background-image: radial-gradient(#f3dcb3 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Decorative Top Border */
+    .top-border {
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--maroon),
+        var(--maroon) 20px,
+        var(--gold) 20px,
+        var(--gold) 40px,
+        var(--peacock-teal) 40px,
+        var(--peacock-teal) 60px
+      );
+    }
+
+    /* Hero Section matching Poster Theme */
+    header {
+      background: linear-gradient(135deg, #fff2cc 0%, #f9d98c 50%, #f3be5c 100%);
+      border-bottom: 5px solid var(--maroon);
+      text-align: center;
+      padding: 28px 16px 36px;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(110, 20, 20, 0.15);
+    }
+
+    .blessing {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--maroon);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 900;
+      color: var(--maroon);
+      text-shadow: 2px 2px 0px #fff8e7, 4px 4px 8px rgba(74, 11, 11, 0.25);
+      letter-spacing: 2px;
+      line-height: 1.1;
+    }
+
+    .flute-divider {
+      width: 240px;
+      max-width: 80%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--peacock-teal), var(--maroon), var(--gold), var(--maroon), var(--peacock-teal));
+      margin: 10px auto;
+      border-radius: 4px;
+    }
+
+    .sub-brand {
+      display: inline-block;
+      background-color: var(--maroon);
+      color: var(--bright-gold);
+      font-style: italic;
+      font-weight: 600;
+      padding: 4px 22px;
+      border-radius: 20px;
+      font-size: 1.05rem;
+      margin-top: 4px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .veg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 2px solid var(--veg-green);
+      color: var(--veg-green);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    .veg-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--veg-green);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #5d6d1e, #3f4b11);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 18px;
+      border-radius: 30px;
+      border: 2px solid var(--bright-gold);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      font-size: 0.95rem;
+      transition: transform 0.2s;
+    }
+
+    .phone-pill:hover {
+      transform: scale(1.03);
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    /* Category Filter Tabs */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      .filter-bar {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 2px solid var(--maroon);
+      color: var(--maroon);
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--maroon);
+      color: var(--bright-gold);
+    }
+
+    /* Menu Sections */
+    .menu-section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--maroon);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      border: 1.5px solid #edd29f;
+      border-left: 5px solid var(--maroon);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(110, 20, 20, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .veg-icon {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid var(--veg-green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .veg-icon::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--veg-green);
+      border-radius: 50%;
+    }
+
+    .item-price {
+      font-weight: 700;
+      color: var(--maroon);
+      background: #fff3d6;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      font-size: 0.85rem;
+      color: #5c4636;
+      margin-bottom: 12px;
+    }
+
+    .order-link {
+      align-self: flex-start;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--peacock-teal);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--peacock-teal);
+    }
+
+    /* Info Box */
+    .info-banner {
+      background: linear-gradient(135deg, var(--maroon), var(--dark-maroon));
+      color: #fff;
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+      border: 2px solid var(--gold);
+      margin-top: 20px;
+    }
+
+    .info-banner h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--bright-gold);
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+    }
+
+    .info-banner p {
+      font-size: 0.92rem;
+      color: #fbeed7;
+      margin-bottom: 14px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .btn-call {
+      background-color: var(--gold);
+      color: var(--dark-maroon);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* Sticky Bottom Bar for Mobile */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--dark-maroon);
+      border-top: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+      z-index: 100;
+    }
+
+    .mobile-bar a {
+      color: var(--bright-gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-border"></div>
+
+  <header>
+    <div class="blessing">॥ ॐ श्री गणेशाय नमः ॥</div>
+    <h1 class="brand-title">MAAKHANCHOR</h1>
+    <div class="flute-divider"></div>
+    <div class="sub-brand">By S.N. Balaji Bhoj</div>
+
+    <div class="badges">
+      <span class="veg-badge"><span class="veg-dot"></span> 100% PURE VEG</span>
+      <a href="tel:+918218640695" class="phone-pill">📞 Ph No: 8218640695</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Category Filter Buttons -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterMenu('all', this)">All Items</button>
+      <button class="filter-btn" onclick="filterMenu('breakfast', this)">Breakfast &amp; Combos</button>
+      <button class="filter-btn" onclick="filterMenu('paratha', this)">Stuffed Parathe</button>
+      <button class="filter-btn" onclick="filterMenu('snacks', this)">Samosa &amp; Snacks</button>
+      <button class="filter-btn" onclick="filterMenu('meals', this)">Lunch &amp; Dinner</button>
+      <button class="filter-btn" onclick="filterMenu('beverages', this)">Tea &amp; Coffee</button>
+    </div>
+
+    <!-- Breakfast & Signature Combos -->
+    <section class="menu-section" data-category="breakfast">
+      <h2 class="section-title">Breakfast &amp; Signature Combos</h2>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div>
+            <div class="item-header">
+              <span class="item-name"><span class="veg-icon"></span> Aloo Puri</span>
