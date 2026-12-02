@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* =================================================================
+       1. THEME COLORS
+       ================================================================= */
     :root {
       --maroon: #6e1414;
       --dark-maroon: #4a0b0b;
@@ -49,12 +52,14 @@
       );
     }
 
-    /* Hero Section matching Poster Theme */
+    /* =================================================================
+       2. HEADER & BANNER STYLING
+       ================================================================= */
     header {
       background: linear-gradient(135deg, #fff2cc 0%, #f9d98c 50%, #f3be5c 100%);
       border-bottom: 5px solid var(--maroon);
       text-align: center;
-      padding: 28px 16px 36px;
+      padding: 24px 16px 32px;
       position: relative;
       box-shadow: 0 4px 15px rgba(110, 20, 20, 0.15);
     }
@@ -64,12 +69,25 @@
       font-weight: 700;
       color: var(--maroon);
       letter-spacing: 1px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Banner Image: Fits cleanly without stretching or pushing menu off-screen */
+    .banner-img {
+      width: auto;
+      max-width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 3px solid var(--maroon);
+      margin: 0 auto 16px;
+      display: block;
+      box-shadow: 0 6px 16px rgba(74, 11, 11, 0.25);
     }
 
     .brand-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-size: clamp(2.1rem, 6vw, 3.5rem);
       font-weight: 900;
       color: var(--maroon);
       text-shadow: 2px 2px 0px #fff8e7, 4px 4px 8px rgba(74, 11, 11, 0.25);
@@ -149,14 +167,15 @@
       transform: scale(1.03);
     }
 
-    /* Container */
+    /* =================================================================
+       3. MENU & CARDS STYLING
+       ================================================================= */
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 24px 16px 80px;
+      padding: 24px 16px 85px;
     }
 
-    /* Category Filter Tabs */
     .filter-bar {
       display: flex;
       gap: 8px;
@@ -192,21 +211,17 @@
       color: var(--bright-gold);
     }
 
-    /* Menu Sections */
     .menu-section {
       margin-bottom: 32px;
     }
 
     .section-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--maroon);
       border-bottom: 2px solid var(--gold);
       padding-bottom: 6px;
       margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
     .menu-grid {
@@ -287,7 +302,9 @@
       border-bottom: 1px dashed var(--peacock-teal);
     }
 
-    /* Info Box */
+    /* =================================================================
+       4. FOOTER & MOBILE BAR
+       ================================================================= */
     .info-banner {
       background: linear-gradient(135deg, var(--maroon), var(--dark-maroon));
       color: #fff;
@@ -338,7 +355,6 @@
       font-size: 0.92rem;
     }
 
-    /* Sticky Bottom Bar for Mobile */
     .mobile-bar {
       position: fixed;
       bottom: 0;
@@ -348,7 +364,7 @@
       border-top: 2px solid var(--gold);
       display: flex;
       justify-content: space-around;
-      padding: 10px;
+      padding: 12px;
       z-index: 100;
     }
 
@@ -356,7 +372,7 @@
       color: var(--bright-gold);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     @media (min-width: 768px) {
@@ -370,13 +386,14 @@
 
   <div class="top-border"></div>
 
+  <!-- HEADER WITH BANNER IMAGE -->
   <header>
-     <div class="blessing">॥ ॐ श्री गणेशाय नमः ॥</div>
+    <div class="blessing">॥ ॐ श्री गणेशाय नमः ॥</div>
 
-    <!-- 👇 THIS IS THE BANNER IMAGE CODE 👇 -->
+    <!-- Banner Image: Fits cleanly on all screens -->
     <img src="banner.jpg" alt="Maakhanchor Shop Banner" class="banner-img">
 
-    <h1 class="brand-title">MAAKHANCHOR</h1>
+   <!-- <h1 class="brand-title">MAAKHANCHOR</h1>
     <div class="flute-divider"></div>
     <div class="sub-brand">By S.N. Balaji Bhoj</div>
 
@@ -387,21 +404,5 @@
   </header>
 
   <main class="container">
-    <!-- Category Filter Buttons -->
+    <!-- CATEGORY FILTER TABS -->
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterMenu('all', this)">All Items</button>
-      <button class="filter-btn" onclick="filterMenu('breakfast', this)">Breakfast &amp; Combos</button>
-      <button class="filter-btn" onclick="filterMenu('paratha', this)">Stuffed Parathe</button>
-      <button class="filter-btn" onclick="filterMenu('snacks', this)">Samosa &amp; Snacks</button>
-      <button class="filter-btn" onclick="filterMenu('meals', this)">Lunch &amp; Dinner</button>
-      <button class="filter-btn" onclick="filterMenu('beverages', this)">Tea &amp; Coffee</button>
-    </div>
-
-    <!-- Breakfast & Signature Combos -->
-    <section class="menu-section" data-category="breakfast">
-      <h2 class="section-title">Breakfast &amp; Signature Combos</h2>
-      <div class="menu-grid">
-        <div class="menu-card">
-          <div>
-            <div class="item-header">
-              <span class="item-name"><span class="veg-icon"></span> Aloo Puri</span>
