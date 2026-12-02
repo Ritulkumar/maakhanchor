@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* Theme Color Variables */
     :root {
       --maroon: #6e1414;
       --dark-maroon: #4a0b0b;
@@ -17,15 +18,10 @@
       --card-bg: #ffffff;
       --peacock-teal: #0b6e6e;
       --veg-green: #138808;
-      --whatsapp-green: #25D366;
       --text-dark: #2c1608;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Poppins', sans-serif;
@@ -36,9 +32,7 @@
       background-size: 20px 20px;
     }
 
-    /* =================================================================
-       1. TOP FULL-WIDTH BANNER (FITS COMPLETELY TO THE WEBPAGE)
-       ================================================================= */
+    /* Full-width Top Banner Container */
     .top-banner-container {
       width: 100%;
       background-color: var(--dark-maroon);
@@ -50,15 +44,13 @@
       width: 100%;
       max-width: 100%;
       height: auto;
-      max-height: 60vh; /* Fits comfortably on both mobile & laptop screens */
+      max-height: 60vh;
       object-fit: contain;
       display: block;
       margin: 0 auto;
     }
 
-    /* =================================================================
-       2. HEADER & CLICKABLE PHONE + WHATSAPP ACTION BAR
-       ================================================================= */
+    /* Header Section */
     header {
       background: linear-gradient(135deg, #fff2cc 0%, #f9d98c 50%, #f3be5c 100%);
       border-bottom: 4px solid var(--maroon);
@@ -89,6 +81,7 @@
       margin-top: 6px;
     }
 
+    /* Clickable Call & WhatsApp Pills */
     .contact-bar {
       display: flex;
       justify-content: center;
@@ -118,7 +111,6 @@
       border-radius: 50%;
     }
 
-    /* Clickable Mobile Number Pill with Phone Icon */
     .contact-pill {
       display: inline-flex;
       align-items: center;
@@ -132,9 +124,7 @@
       transition: transform 0.15s ease;
     }
 
-    .contact-pill:hover {
-      transform: scale(1.04);
-    }
+    .contact-pill:hover { transform: scale(1.04); }
 
     .call-pill {
       background: var(--maroon);
@@ -155,9 +145,7 @@
       flex-shrink: 0;
     }
 
-    /* =================================================================
-       3. MENU TABS & CLICKABLE ITEM CARDS
-       ================================================================= */
+    /* Main Container */
     .container {
       max-width: 1000px;
       margin: 0 auto;
@@ -172,7 +160,7 @@
       margin-bottom: 12px;
     }
 
-    /* Sticky Menu Tabs Bar */
+    /* Sticky Category Tabs */
     .menu-tabs-wrapper {
       position: sticky;
       top: 0;
@@ -188,35 +176,31 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
-      scrollbar-width: thin;
     }
 
-    @media (min-width: 820px) {
-      .filter-bar {
-        justify-content: center;
-        flex-wrap: wrap;
-      }
+    @media (min-width: 720px) {
+      .filter-bar { justify-content: center; flex-wrap: wrap; }
     }
 
     .filter-btn {
       background: #ffffff;
       border: 2px solid var(--maroon);
       color: var(--maroon);
-      padding: 7px 15px;
+      padding: 7px 16px;
       border-radius: 25px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s ease;
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
+    .filter-btn.active, .filter-btn:hover {
       background: var(--maroon);
       color: var(--bright-gold);
     }
 
+    /* Menu Cards Grid */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -295,16 +279,13 @@
       white-space: nowrap;
     }
 
-    .item-desc {
-      font-size: 0.85rem;
-      color: #5c4636;
-      margin-bottom: 12px;
-    }
-
-    .item-tags {
-      font-size: 0.75rem;
+    .item-category-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
       color: #8c6d53;
       margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .card-footer {
@@ -354,9 +335,7 @@
       text-align: center;
     }
 
-    /* =================================================================
-       4. FOOTER & STICKY BOTTOM BAR
-       ================================================================= */
+    /* Footer Info Box */
     .info-banner {
       background: linear-gradient(135deg, var(--maroon), var(--dark-maroon));
       color: #fff;
@@ -380,6 +359,7 @@
       margin-bottom: 14px;
     }
 
+    /* Sticky Bottom Action Bar */
     .sticky-bar {
       position: fixed;
       bottom: 0;
@@ -413,3 +393,32 @@
     .sticky-order-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #25D366;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: 8px;
+      flex-grow: 1;
+      max-width: 360px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BANNER IMAGE -->
+  <div class="top-banner-container">
+    <img src="banner.jpg" alt="Maakhanchor Shop Banner" class="banner-img" onerror="this.parentElement.style.display='none'">
+  </div>
+
+  <!-- STORE HEADER & CLICKABLE PHONE + WHATSAPP -->
+  <header>
+    <h1 class="brand-title">MAAKHANCHOR</h1>
+    <div class="sub-brand">By S.N. Balaji Bhoj</div>
+
+    <div class="contact-bar">
+      <span class="veg-badge"><span class="veg-dot"></span> 100% PURE VEG</span>
+
